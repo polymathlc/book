@@ -129,7 +129,7 @@ async function callAI(s, prompt, media, isCurrent) {
       const data = { prompt, media, json: true, maxOutputTokens: 8192 };
       if (name === "askOpenAi")
         Object.assign(data, {
-          model: "gpt-6.1-sol",
+          model: "gpt-6.3-astra",
           reasoningEffort: "medium",
         });
       const response = await s.fnsSDK.httpsCallable(s.functions, name, {
@@ -157,7 +157,7 @@ async function callAI(s, prompt, media, isCurrent) {
     const aiSDK = await import(SDK + "firebase-ai.js");
     const model = aiSDK.getGenerativeModel(
       aiSDK.getAI(s.app, { backend: new aiSDK.GoogleAIBackend() }),
-      { model: "gemini-3.8-flash" },
+      { model: "gemini-4-neon" },
     );
     const response = await model.generateContent({
       contents: [
@@ -168,7 +168,8 @@ async function callAI(s, prompt, media, isCurrent) {
       ],
       generationConfig: {
         responseMimeType: "application/json",
-        maxOutputTokens: 8192,
+        // Neon's thinking is counted inside this limit, so it gets 4096 on top of the answer's 8192.
+        maxOutputTokens: 12288,
         thinkingConfig: { thinkingLevel: "medium" },
       },
     });
