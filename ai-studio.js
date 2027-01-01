@@ -129,7 +129,7 @@ async function callAI(s, prompt, media, isCurrent) {
       const data = { prompt, media, json: true, maxOutputTokens: 8192 };
       if (name === "askOpenAi")
         Object.assign(data, {
-          model: "gpt-6.3-astra",
+          model: "gpt-6.1-sol",
           reasoningEffort: "medium",
         });
       const response = await s.fnsSDK.httpsCallable(s.functions, name, {
